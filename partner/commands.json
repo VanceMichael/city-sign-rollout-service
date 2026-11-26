@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "commands": [
+    {
+      "id": "print-old",
+      "operation": "print",
+      "refs": [
+        "board-A-old"
+      ],
+      "request": {
+        "board": "board-A-old",
+        "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "response_status": 504,
+      "observations": [
+        {
+          "state": "pending"
+        },
+        {
+          "state": "printing",
+          "production_ref": "PRESS-1",
+          "at": "2026-12-03T08:30:00+08:00"
+        }
+      ]
+    },
+    {
+      "id": "print-new",
+      "operation": "print",
+      "refs": [
+        "board-B-new"
+      ],
+      "request": {
+        "board": "board-B-new",
+        "digest": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "response_status": 202,
+      "observations": [
+        {
+          "state": "delivered",
+          "production_ref": "PRESS-2",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "cancel-old",
+      "operation": "cancel",
+      "refs": [
+        "board-A-old"
+      ],
+      "request": {
+        "production_ref": "PRESS-1"
+      },
+      "response_status": 202,
+      "observations": [
+        {
+          "state": "rejected",
+          "reason": "已开印"
+        }
+      ]
+    }
+  ]
+}

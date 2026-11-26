@@ -1,0 +1,168 @@
+{
+  "synthetic": true,
+  "records": [
+    {
+      "id": "term-A1",
+      "kind": "term",
+      "refs": [],
+      "destination": "terminal-east",
+      "language": "en",
+      "context": "wayfinding",
+      "text": "East Terminal",
+      "revision": 1
+    },
+    {
+      "id": "term-A2",
+      "kind": "term",
+      "refs": [],
+      "destination": "terminal-east",
+      "language": "en",
+      "context": "wayfinding",
+      "text": "Eastern Terminal",
+      "revision": 2
+    },
+    {
+      "id": "place-A",
+      "kind": "position",
+      "refs": [],
+      "junction": "J1",
+      "exit": "east"
+    },
+    {
+      "id": "place-B",
+      "kind": "position",
+      "refs": [],
+      "junction": "J2",
+      "exit": "north"
+    },
+    {
+      "id": "place-C",
+      "kind": "position",
+      "refs": [],
+      "junction": "J3",
+      "exit": "west"
+    },
+    {
+      "id": "board-A-old",
+      "kind": "physical_board",
+      "refs": [
+        "place-A",
+        "term-A1"
+      ],
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111",
+      "text": "East Terminal"
+    },
+    {
+      "id": "board-A-new",
+      "kind": "physical_board",
+      "refs": [
+        "place-A",
+        "term-A2"
+      ],
+      "digest": "2222222222222222222222222222222222222222222222222222222222222222",
+      "text": "Eastern Terminal"
+    },
+    {
+      "id": "board-B-new",
+      "kind": "physical_board",
+      "refs": [
+        "place-B",
+        "term-A2"
+      ],
+      "digest": "3333333333333333333333333333333333333333333333333333333333333333",
+      "text": "Eastern Terminal"
+    },
+    {
+      "id": "temporary-B",
+      "kind": "temporary_guidance",
+      "refs": [
+        "place-B",
+        "term-A2"
+      ],
+      "confirmed_by": "site-A",
+      "at": "2026-12-03T08:00:00+08:00"
+    },
+    {
+      "id": "route-main",
+      "kind": "route",
+      "refs": [
+        "place-A",
+        "place-B"
+      ],
+      "edges": [
+        [
+          "entry",
+          "J1"
+        ],
+        [
+          "J1",
+          "J2"
+        ],
+        [
+          "J2",
+          "terminal-east"
+        ]
+      ],
+      "positions": [
+        "place-A",
+        "place-B"
+      ]
+    },
+    {
+      "id": "route-other",
+      "kind": "route",
+      "refs": [
+        "place-C"
+      ],
+      "edges": [
+        [
+          "entry",
+          "J3"
+        ],
+        [
+          "J3",
+          "terminal-east"
+        ]
+      ],
+      "positions": [
+        "place-C"
+      ]
+    },
+    {
+      "id": "revoke-A1",
+      "kind": "term_change",
+      "refs": [
+        "term-A1",
+        "term-A2"
+      ],
+      "at": "2026-12-03T09:00:00+08:00"
+    },
+    {
+      "id": "install-old",
+      "kind": "installation_input",
+      "refs": [
+        "board-A-old",
+        "place-A"
+      ],
+      "at": "2026-12-03T10:00:00+08:00",
+      "worker": "installer-A"
+    },
+    {
+      "id": "remove-temporary",
+      "kind": "removal_input",
+      "refs": [
+        "temporary-B"
+      ],
+      "at": "2026-12-03T10:10:00+08:00"
+    }
+  ],
+  "principals": {
+    "citizen-A": "reporter",
+    "naming-A": "term-authority",
+    "translator-A": "translation-review",
+    "printer-A": "printer",
+    "installer-A": "installer",
+    "site-A": "site-review",
+    "finance-A": "finance"
+  }
+}
